@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101712">
+  <title>Zombie Campus | Survive the semester</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="game-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Zombie Campus home">
+        <span class="brand-mark" aria-hidden="true">Z</span>
+        <span>ZOMBIE<span class="brand-accent"> CAMPUS</span><small>FINAL EXAMS JUST GOT DEADLIER</small></span>
+      </a>
+      <div class="topbar-right">
+        <span class="live-status"><i></i> CAMPUS STATUS: HOSTILE</span>
+        <button id="sound-toggle" class="icon-button" aria-label="Turn sound off" title="Toggle sound">♫ <span>SOUND ON</span></button>
+      </div>
+    </header>
+
+    <section class="game-layout" aria-label="Zombie Campus game">
+      <div class="game-column">
+        <div class="hud">
+          <div class="hud-card health-card">
+            <div class="hud-label"><span>VITALS</span><span id="health-value">100%</span></div>
+            <div class="meter"><div id="health-fill" class="meter-fill health-fill"></div></div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-label">SCORE</div>
+            <div id="score-value" class="hud-number">000000</div>
+          </div>
+          <div class="hud-card">
+            <div class="hud-label">WAVE</div>
+            <div id="wave-value" class="hud-number wave-number">01</div>
+          </div>
+          <div class="hud-card weapon-card">
+            <div class="hud-label">EQUIPPED</div>
+            <div id="weapon-value" class="weapon-name">SIDEARM <span>∞</span></div>
+          </div>
+        </div>
+
+        <div class="arena-wrap">
+          <canvas id="game-canvas" width="960" height="600" aria-label="Game arena. Move with WASD or arrow keys, aim with mouse, and click or press space to fire."></canvas>
+          <div id="overlay" class="overlay">
+            <div class="overlay-panel">
+              <span class="eyebrow"><i></i> EMERGENCY BROADCAST · 08:42 AM</span>
+              <h1 id="overlay-title">WELCOME TO<br><span>THE LAST DAY.</span></h1>
+              <p id="overlay-copy">The campus is overrun. Grab your gear, protect the quad, and try not to miss your finals.</p>
+              <label class="difficulty-label" for="difficulty">THREAT LEVEL
+                <select id="difficulty">
+                  <option value="easy">Freshman (Easy)</option>
+                  <option value="normal" selected>Honor Roll (Normal)</option>
+                  <option value="hard">Dean's List (Hard)</option>
+                </select>
+              </label>
+              <button id="start-button" class="primary-button">START SURVIVING <span>→</span></button>
+              <div class="overlay-hint">WASD / ARROWS TO MOVE <b>·</b> MOUSE TO AIM <b>·</b> CLICK / SPACE TO FIRE</div>
+            </div>
+          </div>
+          <div id="wave-banner" class="wave-banner" aria-live="polite"></div>
+        </div>
+
+        <div class="game-footer">
+          <span><i class="pulse-dot"></i> LIVE FEED <b>·</b> NORTH QUAD</span>
+          <span id="zombie-count">THREATS ON CAMPUS: 0</span>
+          <span>TIP: <b>Q</b> SWITCH WEAPON</span>
+        </div>
+      </div>
+
+      <aside class="sidebar">
+        <div class="side-card objective-card">
+          <div class="section-kicker">YOUR ASSIGNMENT <span>01</span></div>
+          <h2>Survive<br>the semester.</h2>
+          <p>Hold the quad against the undead. Every wave gets a little more... extracurricular.</p>
+          <div class="objective-divider"></div>
+          <div class="objective-row"><span class="mini-icon green">✦</span><span>Eliminate the infected</span></div>
+          <div class="objective-row"><span class="mini-icon red">♥</span><span>Keep your vitals above zero</span></div>
+        </div>
+        <div class="side-card loadout-card">
+          <div class="section-kicker">FIELD LOADOUT <span>Q</span></div>
+          <div class="loadout-item active" id="pistol-loadout"><span class="weapon-icon">⌁</span><span><b>Campus sidearm</b><small>Quick · reliable · unlimited</small></span><kbd>1</kbd></div>
+          <div class="loadout-item" id="shotgun-loadout"><span class="weapon-icon shotgun-icon">╱</span><span><b>Lab shotgun</b><small>Heavy · wide spread · slower</small></span><kbd>2</kbd></div>
+        </div>
+        <div class="side-card controls-card">
+          <div class="section-kicker">FIELD MANUAL</div>
+          <div class="control-row"><span>MOVE</span><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span></div>
+          <div class="control-row"><span>AIM + FIRE</span><span><kbd>CLICK</kbd></span></div>
+          <div class="control-row"><span>ALTERNATE FIRE</span><span><kbd>SPACE</kbd></span></div>
+          <div class="control-row"><span>SWITCH GEAR</span><span><kbd>Q</kbd></span></div>
+        </div>
+        <div class="campus-note"><span>☣</span><p><b>STUDENT NOTICE</b><br>Library is closed until further notice. Possibly forever.</p></div>
+      </aside>
+    </section>
+    <footer class="page-footer"><span>© 2025 ZOMBIE CAMPUS · SURVIVAL IS AN ELECTIVE</span><span>STAY SHARP. STAY ALIVE.</span></footer>
+  </main>
+  <script src="game.js"></script>
+</body>
+</html>
